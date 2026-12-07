@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- lang 告诉浏览器和屏幕阅读器，这是一份简体中文文档。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML 代码实验室</title>
+
+  <!-- 外部 CSS：href 指向与本文件放在同一目录的 styles.css。 -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 内部 CSS：写在 <style> 中，只由这份 HTML 加载。 -->
+  <style id="inline-styles">
+    /* .inline-hint 匹配 class 包含 inline-hint 的元素。 */
+    .inline-hint {
+      margin: 0.65rem 0 0;
+      padding: 0.75rem 0.85rem;
+      border-inline-start: 3px solid var(--hint-accent);
+      background: #f0f2ff;
+      color: #303765;
+    }
+  </style>
+
+  <!-- 外部 JavaScript：defer 让 app.js 等 HTML 解析完成再运行。 -->
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <!-- href="#lab" 跳到 id="lab" 的位置。id 在页面内应当唯一。 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        HTML 代码实验室
+      </a>
+      <nav class="navigation" aria-label="课程导航">
+        <a href="#lab">动手实验</a>
+        <a href="#practice">源码练习</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-intro">
+        <p class="hero-kicker">前端基础课</p>
+        <h1 id="page-title">读懂 HTML，<br><span>从改一行开始。</span></h1>
+        <p class="hero-description">操作页面，对照源码，再亲手改一处。学会告诉 AI：要改哪里、改完应该发生什么。</p>
+        <a class="button hero-button" href="#lab">开始动手 <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <!-- pre 保留换行与空格。用 &lt; 和 &gt; 显示标签的尖括号。 -->
+      <div class="hero-code">
+        <div class="hero-code-head">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>三种代码，如何配合</span>
+        </div>
+        <pre tabindex="0" aria-label="HTML、CSS 和 JavaScript 的分工"><code><span class="hero-comment">&lt;!-- HTML 放内容 --&gt;</span>
+<span class="hero-tag">&lt;button&gt;</span>生成卡片<span class="hero-tag">&lt;/button&gt;</span>
+
+<span class="hero-comment">&lt;!-- CSS 决定外观 --&gt;</span>
+<span class="hero-tag">&lt;link</span> rel=<span class="hero-string">"stylesheet"</span> href=<span class="hero-string">"styles.css"</span><span class="hero-tag">&gt;</span>
+
+<span class="hero-comment">&lt;!-- JavaScript 响应操作 --&gt;</span>
+<span class="hero-tag">&lt;script</span> src=<span class="hero-string">"app.js"</span> defer<span class="hero-tag">&gt;&lt;/script&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <section id="lab" class="lesson-section" aria-labelledby="lab-heading">
+      <div class="section-heading">
+        <h2 id="lab-heading">操作一次，追踪一遍源码</h2>
+        <p>先生成一张学习卡片，再展开提示。在源码对照区切换到对应的代码。</p>
+      </div>
+
+      <div class="lab-grid">
+        <article class="preview panel" aria-labelledby="preview-heading">
+          <header class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">↗</span>
+            <h3 id="preview-heading">页面预览</h3>
+          </header>
+
+          <div class="preview-body">
+            <div class="preview-intro">
+              <h4>做一张学习卡片</h4>
+              <p>表单、外部样式和外部脚本在这里一起工作。</p>
+            </div>
+
+            <form id="card-form" class="card-form">
+              <!-- label 的 for 要和输入框的 id 一致。 -->
+              <label for="learner-name">卡片上的名字</label>
+              <div class="form-row">
+                <input id="learner-name" name="learnerName" type="text"
+                  placeholder="例如：小林" maxlength="20" required>
+                <button class="button primary-button" type="submit">生成卡片</button>
+              </div>
+            </form>
+
+            <!-- role="status" 让辅助技术在生成后读出更新的结果。 -->
+            <div class="card-result">
+              <span class="result-icon" aria-hidden="true">Aa</span>
+              <div>
+                <p class="result-label">生成结果</p>
+                <p id="card-message" role="status">你的学习卡片会出现在这里。</p>
+              </div>
+            </div>
+
+            <div class="hint-area">
+              <button id="hint-button" class="hint-button" type="button"
+                aria-controls="inline-hint" aria-expanded="false">
+                <span aria-hidden="true">＋</span> 展开提示
+              </button>
+              <!-- 行内 CSS：style 属性写在标签上，这里给提示框设置强调色。 -->
+              <p id="inline-hint" class="inline-hint" style="--hint-accent: #5143d8" hidden>
+                内部脚本切换了这段文字的 hidden 状态。左边线条的颜色来自这个段落自己的 style 属性。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="source panel" aria-labelledby="source-heading">
+          <header class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3 id="source-heading">源码对照</h3>
+          </header>
+
+          <!-- data-example 存放按钮与示例之间的对应键。 -->
+          <div class="source-options" role="group" aria-label="选择代码示例">
+            <button type="button" data-example="html" aria-pressed="true">HTML</button>
+            <button type="button" data-example="cssAttribute" aria-pressed="false">行内 CSS</button>
+            <button type="button" data-example="cssInline" aria-pressed="false">内部 CSS</button>
+            <button type="button" data-example="cssExternal" aria-pressed="false">外部 CSS</button>
+            <button type="button" data-example="jsInline" aria-pressed="false">内部 JS</button>
+            <button type="button" data-example="jsExternal" aria-pressed="false">外部 JS</button>
+          </div>
+
+          <div class="source-toolbar">
+            <span id="source-filename" class="source-filename">index.html · 表单</span>
+            <button id="copy-code" class="tool-button" type="button">复制代码</button>
+          </div>
+          <pre id="source-view" tabindex="0" aria-label="源码内容"><code id="source-code"></code></pre>
+
+          <footer class="source-footer">
+            <p id="source-note" aria-live="polite"></p>
+            <div class="source-actions">
+              <button id="open-source" class="tool-button" type="button">打开本地源码</button>
+              <input id="source-file" type="file" accept=".html,.css,.js" hidden>
+              <span id="source-feedback" class="feedback" role="status"></span>
+            </div>
+          </footer>
+          <noscript><p class="noscript-note">当前浏览器关闭了 JavaScript。用 Ctrl+U 可以查看这份 HTML。</p></noscript>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" class="lesson-section practice" aria-labelledby="practice-heading">
+      <div class="section-heading">
+        <h2 id="practice-heading">从看源码到自己改</h2>
+        <p>在编辑器里打开这三个同目录文件。每次只改一处，保存后刷新浏览器。</p>
+      </div>
+
+      <div class="file-grid">
+        <article class="file-card">
+          <span class="file-type file-html">HTML</span>
+          <h3><code>index.html</code></h3>
+          <p>用 <kbd>Ctrl</kbd> + <kbd>U</kbd> 看整页 HTML。搜索 <code>card-form</code>，找到表单、标签和输入框。</p>
+          <details>
+            <summary>练习：改按钮文案</summary>
+            <p>把表单按钮的「生成卡片」改为「制作我的卡片」。搜索 <code>type="submit"</code> 可以快速定位。</p>
+          </details>
+        </article>
+        <article class="file-card">
+          <span class="file-type file-css">CSS</span>
+          <h3><code>styles.css</code></h3>
+          <p>右键生成结果，选择「检查」。在「样式」面板找到 <code>.card-result</code>，试改背景色。</p>
+          <details>
+            <summary>练习：把颜色改进文件</summary>
+            <p>把 <code>.card-result</code> 的 <code>background</code> 改为 <code>#e6f8ee</code>，保存后刷新，检查输出框。</p>
+          </details>
+        </article>
+        <article class="file-card">
+          <span class="file-type file-js">JS</span>
+          <h3><code>app.js</code></h3>
+          <p>搜索 <code>handleCardSubmit</code>，顺着事件、取值、函数返回值，找到更新页面文字的语句。</p>
+          <details>
+            <summary>练习：改生成结果</summary>
+            <p>修改 <code>createCardMessage(name)</code> 的返回文字，保留 <code>${name}</code>。保存、刷新，输入两个不同的名字分别试一次。</p>
+          </details>
+        </article>
+      </div>
+
+      <aside class="ai-card" aria-labelledby="ai-heading">
+        <div class="ai-intro">
+          <h3 id="ai-heading">把这个改动交代给 AI</h3>
+          <p>把你的目标、文件、定位线索和验证方法写在一起。</p>
+        </div>
+        <div class="ai-example">
+          <blockquote id="ai-prompt">请帮我修改 app.js 的 createCardMessage(name)。当前输入「小林」会生成一句问候。请把结果改为「小林的 HTML 学习卡已就绪！」，姓名仍取自输入框。请解释你改的那一行，并用「小林」和「小周」各举一个验证例子。</blockquote>
+          <div class="ai-actions">
+            <button id="copy-prompt" class="button outline-button" type="button">复制示例提示词</button>
+            <span id="prompt-feedback" class="feedback" role="status"></span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>HTML 代码实验室</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <!-- 内部 JavaScript：这里已经读完上方的页面元素，可以直接绑定事件。 -->
+  <script id="inline-script">
+    const hintButton = document.querySelector('#hint-button');
+    const inlineHint = document.querySelector('#inline-hint');
+
+    // 点击后根据当前状态决定展开或收起，同时更新按钮文案。
+    function toggleHint() {
+      const shouldOpen = inlineHint.hidden;
+      inlineHint.hidden = !shouldOpen;
+      hintButton.setAttribute('aria-expanded', String(shouldOpen));
+      hintButton.textContent = shouldOpen ? '− 收起提示' : '＋ 展开提示';
+    }
+
+    hintButton.addEventListener('click', toggleHint);
+  </script>
+
+  <!-- text/plain 保存一段外部 CSS 的课堂摘录，浏览器不会执行这里的代码。 -->
+  <script id="external-css-example" type="text/plain">
+    .card-result {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-height: 5rem;
+      padding: 0.85rem;
+      border: 1px solid #e6e2fb;
+      border-radius: 0.85rem;
+      background: #f5f2ff;
+    }
+  </script>
+</body>
+</html>
