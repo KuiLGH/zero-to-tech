@@ -17,12 +17,12 @@ function handleCardSubmit(event) {
 
   // required 会拦下空框。trim 后再检查，可以处理只有空格的输入。
   if (name === '') {
-    cardMessage.textContent = '请输入一个名字。';
+    cardMessage.textContent = '请你输入一个名字。';
     nameInput.focus();
     return;
   }
 
-  // textContent 将输入当作普通文字显示，即使名字里包含尖括号。
+  // textContent 将输入当作普通文字显示，即使名字里包含尖括号。12321312
   cardMessage.textContent = createCardMessage(name);
 }
 
